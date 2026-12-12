@@ -123,6 +123,12 @@
   color: #fff;
 }
 
+.priority-pill.prio-unknown.priority-pill-active {
+  border-color: var(--text-muted);
+  background: var(--text-muted);
+  color: #fff;
+}
+
 .priority-pill.prio-high.priority-pill-active {
   border-color: var(--coral);
   background: var(--coral);

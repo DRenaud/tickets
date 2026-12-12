@@ -31,15 +31,16 @@ export class TicketDetailView {
   protected readonly editingTicket = signal(false);
   protected readonly editTitleDraft = signal('');
   protected readonly editDescriptionDraft = signal('');
-  protected readonly editPriorityDraft = signal<Priority>('medium');
-  protected readonly editCategoryDraft = signal<Category>('bug');
+  protected readonly editPriorityDraft = signal<Priority>('unknown');
+  protected readonly editCategoryDraft = signal<Category>('unknown');
 
   protected readonly priorityOptions: { key: Priority; labelKey: string }[] = [
+    { key: 'unknown', labelKey: 'priority.unknown' },
     { key: 'low', labelKey: 'priority.low' },
     { key: 'medium', labelKey: 'priority.medium' },
     { key: 'high', labelKey: 'priority.high' },
   ];
-  protected readonly categoryOptions: Category[] = ['bug', 'idea', 'design', 'tech'];
+  protected readonly categoryOptions: Category[] = ['unknown', 'bug', 'idea', 'design', 'tech'];
 
   constructor() {
     effect(() => {

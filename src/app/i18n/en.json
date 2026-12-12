@@ -42,7 +42,8 @@
     "all": "All",
     "high": "High",
     "medium": "Medium",
-    "low": "Low"
+    "low": "Low",
+    "unknown": "I don't know"
   },
   "status": {
     "backlog": "Backlog",
@@ -55,7 +56,8 @@
     "bug": "Bug",
     "idea": "Idea",
     "design": "Design",
-    "tech": "Technical"
+    "tech": "Technical",
+    "unknown": "I don't know"
   },
   "backlog": {
     "selectedCount": "{{count}} selected",

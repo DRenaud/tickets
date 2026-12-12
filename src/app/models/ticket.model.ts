@@ -1,8 +1,9 @@
 import { Timestamp } from 'firebase/firestore';
 
-export type Priority = 'low' | 'medium' | 'high';
-export const PRIORITY_RANK: Record<Priority, number> = { high: 0, medium: 1, low: 2 };
-export type Category = 'bug' | 'idea' | 'design' | 'tech';
+/** `unknown` = « Je ne sais pas » : default value, left for the owner to triage. */
+export type Priority = 'unknown' | 'low' | 'medium' | 'high';
+export const PRIORITY_RANK: Record<Priority, number> = { high: 0, medium: 1, low: 2, unknown: 3 };
+export type Category = 'unknown' | 'bug' | 'idea' | 'design' | 'tech';
 export type Status = 'backlog' | 'todo' | 'inprogress' | 'done' | 'resolved';
 export type ProjectId = 'alveola' | 'ludistes' | 'ticket' | 'onze-gagnant';
 export type Tab = 'backlog' | 'kanban' | 'resolved';

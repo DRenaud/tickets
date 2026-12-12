@@ -8,6 +8,7 @@ export const PROJECTS: Project[] = [
 ];
 
 export const CATEGORY_META: Record<Category, { emoji: string; labelKey: string }> = {
+  unknown: { emoji: '❓', labelKey: 'category.unknown' },
   bug: { emoji: '🐛', labelKey: 'category.bug' },
   idea: { emoji: '💡', labelKey: 'category.idea' },
   design: { emoji: '🎨', labelKey: 'category.design' },

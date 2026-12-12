@@ -61,6 +61,12 @@
   background: var(--mint);
 }
 
+.prio-unknown {
+  background: transparent;
+  border: 1.5px dashed var(--text-muted);
+  box-sizing: border-box;
+}
+
 .time-spent {
   display: flex;
   align-items: center;

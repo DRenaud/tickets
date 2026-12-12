@@ -1,3 +1,5 @@
+import type { Priority } from '../models/ticket.model';
+
 export interface Theme {
   bg: string;
   bgElevated: string;
@@ -47,10 +49,11 @@ export function getTheme(dark: boolean): Theme {
   return dark ? DARK_THEME : LIGHT_THEME;
 }
 
-export function priorityColor(theme: Theme, priority: 'low' | 'medium' | 'high'): string {
+export function priorityColor(theme: Theme, priority: Priority): string {
+  if (priority === 'unknown') return theme.textMuted;
   return priority === 'high' ? theme.coral : priority === 'medium' ? theme.amber : theme.mint;
 }
 
-export function priorityLabelKey(priority: 'low' | 'medium' | 'high'): string {
+export function priorityLabelKey(priority: Priority): string {
   return `priority.${priority}`;
 }

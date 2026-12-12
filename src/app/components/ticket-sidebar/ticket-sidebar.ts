@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { Timestamp } from 'firebase/firestore';
 import { AppLang, LocaleService } from '../../services/locale-service';
@@ -21,7 +21,6 @@ export class TicketSidebar {
   private readonly locale = inject(LocaleService);
   private readonly transloco = inject(TranslocoService);
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
 
   readonly ticket = input.required<Ticket>();
 
@@ -84,6 +83,9 @@ export class TicketSidebar {
   deleteTicket(): void {
     if (!confirm(this.transloco.translate('detail.confirmDeleteTicket'))) return;
     this.store.deleteTicket(this.ticket().id);
-    this.router.navigate(['..'], { relativeTo: this.route });
+    // Return to the list the user came from, within the current project.
+    // A relative '..' only drops one URL segment of 'ticket/:ticketId', which
+    // matches no route and fell through to the '**' redirect (alveola).
+    this.router.navigate(['/', this.store.project(), this.store.lastListRoute()]);
   }
 }

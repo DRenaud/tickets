@@ -29,5 +29,6 @@ export class BacklogView {
     { key: 'high', labelKey: 'priority.high' },
     { key: 'medium', labelKey: 'priority.medium' },
     { key: 'low', labelKey: 'priority.low' },
+    { key: 'unknown', labelKey: 'priority.unknown' },
   ];
 }

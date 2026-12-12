@@ -5,7 +5,7 @@ import { Category, NewTicketForm, Priority } from '../../models/ticket.model';
 import { TicketStore } from '../../services/ticket-store';
 
 function emptyForm(): NewTicketForm {
-  return { title: '', description: '', priority: 'medium', category: 'bug' };
+  return { title: '', description: '', priority: 'unknown', category: 'unknown' };
 }
 
 @Component({
@@ -20,8 +20,9 @@ export class NewTicketModal {
   private readonly model = signal<NewTicketForm>(emptyForm());
   protected readonly ticketForm = form(this.model);
 
-  protected readonly categoryOptions: Category[] = ['bug', 'idea', 'design', 'tech'];
+  protected readonly categoryOptions: Category[] = ['unknown', 'bug', 'idea', 'design', 'tech'];
   protected readonly priorityOptions: { key: Priority; labelKey: string }[] = [
+    { key: 'unknown', labelKey: 'priority.unknown' },
     { key: 'low', labelKey: 'priority.low' },
     { key: 'medium', labelKey: 'priority.medium' },
     { key: 'high', labelKey: 'priority.high' },

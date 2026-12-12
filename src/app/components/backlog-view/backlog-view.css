@@ -130,6 +130,12 @@
   background: var(--mint);
 }
 
+.prio-unknown {
+  background: transparent;
+  border: 1.5px dashed var(--text-muted);
+  box-sizing: border-box;
+}
+
 .title {
   flex: 1;
   font-size: 14px;

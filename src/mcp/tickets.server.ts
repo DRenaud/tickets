@@ -6,8 +6,8 @@ import { type Category, type Priority, PRIORITY_RANK, type ProjectId, type Statu
 // Runtime lists of the model's union types, needed for the MCP tools' input
 // schemas. `satisfies` makes the compiler flag them if the model changes.
 export const PROJECT_IDS = PROJECTS.map((p) => p.id) as [ProjectId, ...ProjectId[]];
-export const PRIORITIES = ['low', 'medium', 'high'] as const satisfies readonly Priority[];
-export const CATEGORIES = ['bug', 'idea', 'design', 'tech'] as const satisfies readonly Category[];
+export const PRIORITIES = ['unknown', 'low', 'medium', 'high'] as const satisfies readonly Priority[];
+export const CATEGORIES = ['unknown', 'bug', 'idea', 'design', 'tech'] as const satisfies readonly Category[];
 export const STATUSES = ['backlog', 'todo', 'inprogress', 'done', 'resolved'] as const satisfies readonly Status[];
 
 export interface TicketComment {
